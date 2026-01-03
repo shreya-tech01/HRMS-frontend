@@ -1,0 +1,180 @@
+<app-sidebar></app-sidebar>
+<main class="main-content">
+  <app-header></app-header>
+  <section class="dashboard">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Manager Dashboard</h1>
+        <p>Welcome back, {{ userName }}! Here's what's happening today.</p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn primary">Punch In</button>
+        <button type="button" class="btn btn-manager" (click)="toggleView()">
+          {{ isManagerView ? 'View As Employee' : 'View As Manager' }}
+        </button>
+      </div>
+    </div>
+    <div *ngIf="isManagerView">
+      <div class="grid-main">
+        <div class="left-col">
+          <div class="card greeting">
+            <div>
+              <h3>{{ greetingText }}, {{ userName }}.</h3>
+              <p class="time">It's 7:39 PM <span>(Asia/Calcutta)</span></p>
+              <p class="status-text">You are regular today!</p>
+              <div class="punch-row">
+                <div class="punch-box">
+                  <i class="material-icons green-color">login</i>
+                  <div>
+                    <b>09:30 AM</b>
+                    <span>Punch in time</span>
+                  </div>
+                </div>
+                <div class="punch-box">
+                  <i class="material-icons orange-color">logout</i>
+                  <div>
+                    <b>18:30 pM</b>
+                    <span>Punch out time</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="badge">Regular</span>
+          </div>
+          <div class="leave-grid">
+            <div class="card small">
+              <h2>25</h2>
+              <p>Total leave allowance</p>
+            </div>
+            <div class="card small">
+              <h2>0</h2>
+              <p>Total leave taken</p>
+            </div>
+            <div class="card small">
+              <h2>25</h2>
+              <p>Total leave available</p>
+            </div>
+            <div class="card small">
+              <h2>0</h2>
+              <p>Leave request pending</p>
+            </div>
+          </div>
+        </div>
+        <div class="card timelog">
+          <h3 class="card-header">Time Log</h3>
+          <div class="section section-time">
+            <h4>Today</h4>
+            <div class="time-row">
+              <div><b>00:00</b><span>Scheduled</span></div>
+              <div><b>09:00</b><span>Worked</span></div>
+              <div><b>00:00</b><span>Break</span></div>
+              <div><b>09:00</b><span>Balance</span></div>
+            </div>
+          </div>
+          <div class="section section-time">
+            <h4>This month</h4>
+            <div class="progress-box">
+              <p>Worked time - 16 h</p>
+              <div class="bar"><span style="width:20%"></span></div>
+              <p>Shortage time - 144 h</p>
+              <div class="bar"><span style="width:85%"></span></div>
+              <p>Over time - 8 h</p>
+              <div class="bar"><span style="width:10%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card announcements">
+        <h3 class="section-announce">Announcements</h3>
+        <div class="announcement-table">
+          <div class="table-header">
+            <span>Title</span>
+            <span>Start date</span>
+            <span>End date</span>
+            <span>Description</span>
+          </div>
+          <div class="empty-state">
+            <img src="../../../../assets/img/no_data.svg" alt="No data">
+            <p class="empty-title">Nothing to show here</p>
+            <p class="empty-sub">
+              Please add a new entity or manage the data table to see the content here<br>
+              Thank you
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!isManagerView">
+      <div class="stats-row d-flex gap-3 mb-4">
+        <div class="card p-3 text-center flex-fill">
+          <h2 class="mb-0 text-primary">14</h2>
+          <p>Total employees</p>
+        </div>
+        <div class="card p-3 text-center flex-fill">
+          <h2 class="mb-0 text-primary">6</h2>
+          <p>Total departments</p>
+        </div>
+        <div class="card p-3 text-center flex-fill">
+          <h2 class="mb-0 text-primary">5</h2>
+          <p>Total leave requests</p>
+        </div>
+        <div class="card p-3 text-center flex-fill">
+          <h2 class="mb-0 text-primary">0</h2>
+          <p>On leave today</p>
+        </div>
+      </div>
+      <div class="d-flex gap-4">
+        <div class="card p-4 flex-fill">
+          <h3 class="mb-4">Employee Statistics</h3>
+          <div class="text-center">
+            <p class="text-muted mb-3">By employment status</p>
+            <div class="bar-chart-placeholder">
+              <div class="mb-3 d-flex align-items-center">
+                <span class="label me-3" style="width: 100px;">Probation</span>
+                <div class="progress flex-fill">
+                  <div style="width: 10%; background: #007bff;"></div>
+                </div>
+              </div>
+              <div class="mb-3 d-flex align-items-center">
+                <span class="label me-3" style="width: 100px;">Permanent</span>
+                <div class="progress flex-fill">
+                  <div style="width: 70%; background: #007bff;"></div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="label me-3" style="width: 100px;">Terminated</span>
+                <div class="progress flex-fill">
+                  <div style="width: 30%; background: #007bff;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="mb-3">Total Attendance Today</h3>
+          <h2 class="text-success">- 9</h2>
+          <div class="doughnut-placeholder text-center mt-4">
+            <div
+              style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(#28a745 0% 100%); margin: 0 auto;">
+            </div>
+            <div class="mt-3">
+              <div class="d-flex align-items-center justify-content-center mb-2">
+                <span class="dot me-2" style="background: #fd7e14;"></span>
+                <span>Early - 0</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-center mb-2">
+                <span class="dot me-2" style="background: #dc3545;"></span>
+                <span>Late - 0</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-center">
+                <span class="dot me-2" style="background: #28a745;"></span>
+                <span>Regular - 9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <app-footer></app-footer>
+</main>

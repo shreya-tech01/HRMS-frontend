@@ -1,0 +1,20 @@
+<header class="top-toolbar">
+  <span class="user-name">HELLO {{ userRole }}</span>
+  <span class="spacer"></span>
+  <i class="material-icons icon-btn">search</i>
+  <i class="material-icons icon-btn">notifications</i>
+  <i class="material-icons icon-btn">mail</i>
+  <div class="user-profile" (click)="toggleDropdown()">
+  <img src="assets/theme/img/profiles/avatar-18.jpg" class="user-img" alt="User">
+  <span class="role-white">{{ userRole }}</span>
+  <div class="dropdown-menu" *ngIf="dropdownOpen">
+    <a routerLink="/profile">
+      <i class="material-icons">person</i> Profile
+    </a>
+    <hr class="divider">
+    <a (click)="logout()">
+      <i class="material-icons">logout</i> Logout
+    </a>
+  </div>
+</div>
+</header>

@@ -1,0 +1,154 @@
+.about-hero-dark {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background-image:
+    linear-gradient(to right, rgba(7,26,47,0.9), rgba(7,26,47,0.6)),
+    url('../../../assets/img/About-Us.webp');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  opacity: 0.95;
+}
+.hero-content .btn-primary {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #2761b6;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  margin-top: 20px;
+  transition: 0.3s ease;
+}
+.hero-grid{
+      display: flex;
+    text-align: center;
+    justify-content: center;
+}
+.hero-content .btn-primary:hover {
+  background: #2761b6;
+  transform: translateY(-2px);
+}
+.about-mission-vision {
+  padding: 80px 20px;
+  background-color: #f7f9fc;
+}
+.text-width{
+  width:900px;
+}
+.mission-vision-grid {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.text-content {
+  flex: 1 1 500px;
+}
+.text-content h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #2761b6;
+}
+.hero-content{
+      text-align: center!important;
+}
+.text-content p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #333;
+}
+.image-content {
+  flex: 1 1 500px;
+  text-align: center;
+}
+.image-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.image-content img:hover {
+  transform: translateY(-10px);
+}
+.tech-stack {
+  padding: 70px 20px;
+  text-align: center;
+  background: #fff;
+}
+.tech-stack h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #2761b6;
+}
+.tech-stack p {
+  font-size: 1rem;
+  margin-bottom: 40px;
+  color: #555;
+}
+.tech-icons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+.tech-icons span {
+  background: #f1f5ff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #2761b6;
+  transition: 0.3s ease;
+}
+.tech-icons span:hover {
+  background: #2761b6;
+  color: #fff;
+  transform: translateY(-5px);
+}
+.testimonial-dark {
+  background: #0b1c2d;
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+.testimonial-dark h3 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #2761b6;
+}
+.testimonial-dark p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 15px auto;
+  line-height: 1.8;
+  font-style: italic;
+}
+.testimonial-dark span {
+  display: block;
+  font-weight: 600;
+  margin-top: 10px;
+  color: #fff;
+}
+.testimonial-dark::before {
+  content: "“";
+  font-size: 4rem;
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.1);
+}

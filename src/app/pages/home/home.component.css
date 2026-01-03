@@ -1,0 +1,193 @@
+.hero-section{
+    text-align: center;
+    width: 100%;
+}
+.hero-description{
+    line-height: 29px;
+    margin-top: 20px;
+    width: 80%;
+    margin-left: 12%;
+    font-family: fangsong;
+}
+.content-title{
+    font-size: 35px;
+}
+.content-description{
+    font-size: 24px;
+    line-height: 33px;
+    font-family: fangsong;
+}
+.why-choose-us {
+  background: #f8f9fc;
+}
+
+.benefit-card {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.benefit-card .icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #2761b6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.benefit-card .icon i {
+  font-size: 26px;
+  color: #ffffff;
+}
+.benefit-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+      font-size: 17px;
+}
+.benefit-card p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+.stats .stats-item p{
+    font-size: 19px;
+}
+.features .features-item img {
+    box-shadow: none;
+}
+.features .features-item h3 {
+    font-size: 30px;
+}
+.features .features-item p{
+    font-family: fangsong;
+    font-size: 25px;
+    line-height: 37px;
+}
+.image-stack{
+        grid-template-columns: auto!important;
+}
+.stack-front{
+    margin-top: 0px!important;
+}
+.feature-box {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  gap: 16px;
+}
+
+.feature-box .icon {
+  font-size: 32px;
+  color: #2761b6;
+  min-width: 50px;
+}
+
+.feature-box h4 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.feature-box p {
+  margin: 0;
+  color: #555;
+}
+.ess-item {
+  gap: 16px;
+}
+
+.ess-item i {
+  font-size: 32px;
+  color: #2761b6;
+  min-width: 45px;
+}
+
+.ess-item h4 {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.ess-item p {
+  margin: 0;
+  color: #555;
+}
+.analytics-card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.analytics-card i {
+  font-size: 40px;
+  color: #2761b6;
+  margin-bottom: 15px;
+}
+
+.analytics-card h4 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.analytics-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.analytics-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+.post-desc {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.image-post{
+  width: 100%;
+  height: 200px;
+}
+.team .member-img.icon-box {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+  background: #f4f7ff;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.team .member-img.icon-box i {
+  font-size: 42px;
+  color: #2761b6;
+  line-height: 1;
+}
+.team .member:hover .icon-box {
+  background: #2761b6;
+}
+
+.team .member:hover .icon-box i {
+  color: #fff;
+}
+
+
+
+

@@ -1,0 +1,112 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+    <div class="main-content">
+    <app-header></app-header>
+    <div class="dashboard-container">
+      <div class="page-header">
+        <h1>HR Dashboard</h1>
+        <p>Welcome back, {{ userName }}! Here's what's happening today.</p>
+      </div>
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon employees">
+            <i class="material-icons">groups</i>
+          </div>
+          <div class="stat-details">
+            <h3>{{ stats.totalEmployees }}</h3>
+            <p>Total Employees</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon active">
+            <i class="material-icons">check_circle</i>
+          </div>
+          <div class="stat-details">
+            <h3>{{ stats.activeEmployees }}</h3>
+            <p>Active Employees</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon leaves">
+            <i class="material-icons">event_busy</i>
+          </div>
+          <div class="stat-details">
+            <h3>{{ stats.pendingLeaves }}</h3>
+            <p>Pending Leaves</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon positions">
+            <i class="material-icons">work</i>
+          </div>
+          <div class="stat-details">
+            <h3>{{ stats.openPositions }}</h3>
+            <p>Open Positions</p>
+          </div>
+        </div>
+      </div>
+     <div class="quick-actions-section">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+          <button class="action-btn" (click)="addEmployee()">
+            <i class="material-icons">person_add</i>
+            <span>Add Employee</span>
+          </button>
+          <button class="action-btn" (click)="viewLeaveRequests()">
+            <i class="material-icons">event_available</i>
+            <span>Leave Requests</span>
+          </button>
+          <button class="action-btn" (click)="viewJobOpenings()">
+            <i class="material-icons">work_outline</i>
+            <span>Job Openings</span>
+          </button>
+          <button class="action-btn" (click)="viewEmployeeList()">
+            <i class="material-icons">list</i>
+            <span>Employee List</span>
+          </button>
+          <button class="action-btn" (click)="viewAttendance()">
+            <i class="material-icons">access_time</i>
+            <span>Attendance</span>
+          </button>
+        </div>
+      </div>
+      <div class="content-grid">
+       <div class="dashboard-card">
+          <div class="card-header">
+            <h2>Pending Tasks</h2>
+            <i class="material-icons">assignment</i>
+          </div>
+          <div class="task-list">
+            <div class="task-item" *ngFor="let task of pendingTasks">
+              <div class="task-info">
+                <i class="material-icons">radio_button_unchecked</i>
+                <span>{{ task.title }}</span>
+              </div>
+              <span class="task-count">{{ task.count }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2>Recent Activities</h2>
+            <i class="material-icons">history</i>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let activity of recentActivities">
+              <div class="activity-icon">
+                <i class="material-icons">{{ activity.icon }}</i>
+              </div>
+              <div class="activity-details">
+                <p>{{ activity.text }}</p>
+                <span class="activity-time">{{ activity.time }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+

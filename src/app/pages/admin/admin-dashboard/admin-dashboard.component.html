@@ -1,0 +1,166 @@
+<app-sidebar></app-sidebar>
+<main class="main-content">
+  <app-header></app-header>
+  <div class="dash-cards">
+    <div class="dash-card">
+      <div class="icon-box purple">
+        <i class="material-icons">badge</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Employees</h3>
+        <h2>313</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box blue">
+        <i class="material-icons">person_add</i>
+      </div>
+      <div class="card-text">
+        <h3>New Employee</h3>
+        <h2>150</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box green">
+        <i class="material-icons">work</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Projects</h3>
+        <h2>313</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box orange">
+        <i class="material-icons">task_alt</i>
+      </div>
+      <div class="card-text">
+        <h3>Completed Project</h3>
+        <h2>500</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box teal">
+        <i class="material-icons">groups</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Clients</h3>
+        <h2>500</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box red">
+        <i class="material-icons">payments</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Revenue</h3>
+        <h2>500</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box purple">
+        <i class="material-icons">work_outline</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Jobs</h3>
+        <h2>50</h2>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="icon-box yellow">
+        <i class="material-icons">confirmation_number</i>
+      </div>
+      <div class="card-text">
+        <h3>Total Tickets</h3>
+        <h2>55</h2>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-row">
+    <div class="left-card">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="sales-font">Sales Overview</h3>
+        </div>
+        <div class="chart-header-row">
+          <div class="legend">
+            <span class="dot income"></span> Income
+            <span class="dot expenses"></span> Expenses
+          </div>
+          <div class="updated-time">
+            Last Updated at 11:30PM
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas baseChart [data]="salesChartData" [options]="salesChartOptions" [type]="'bar'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+    <div class="right-card">
+      <mat-card class="projects-card">
+        <mat-card-header>
+          <mat-card-title>Projects Overview</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="table-container">
+            <table class="projects-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Team</th>
+                  <th>Hours</th>
+                  <th>Deadline</th>
+                  <th>Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PRO-001</td>
+                  <td>Office Management App</td>
+                  <td>
+                    <div class="avatar-group">
+                      <img src="assets/theme/img/profiles/avatar-14.jpg" alt="avatar">
+                      <img src="assets/theme/img/profiles/avatar-15.jpg" alt="avatar">
+                      <img src="assets/theme/img/profiles/avatar-16.jpg" alt="avatar">
+                    </div>
+                  </td>
+                  <td>15/255 Hrs</td>
+                  <td>12/09/2024</td>
+                  <td><span class="priority high">High</span></td>
+                </tr>
+                <tr>
+                  <td>PRO-002</td>
+                  <td>Clinic Management</td>
+                  <td>
+                    <div class="avatar-group">
+                      <img src="assets/theme/img/profiles/avatar-14.jpg" alt="avatar">
+                      <span class="more">+1</span>
+                    </div>
+                  </td>
+                  <td>15/255 Hrs</td>
+                  <td>24/10/2024</td>
+                  <td><span class="priority low">Low</span></td>
+                </tr>
+                <tr>
+                  <td>PRO-003</td>
+                  <td>E-Commerce Web Portal</td>
+                  <td>
+                    <div class="avatar-group">
+                      <img src="assets/theme/img/profiles/avatar-18.jpg" alt="avatar">
+                      <img src="assets/theme/img/profiles/avatar-19.jpg" alt="avatar">
+                    </div>
+                  </td>
+                  <td>89/320 Hrs</td>
+                  <td>08/11/2024</td>
+                  <td><span class="priority medium">Medium</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</main>

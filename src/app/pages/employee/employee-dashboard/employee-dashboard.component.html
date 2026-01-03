@@ -1,0 +1,167 @@
+<app-sidebar></app-sidebar>
+<main class="main-content">
+  <app-header></app-header>
+  <section class="dashboard">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Employees Dashboard</h1>
+        <p>Welcome back, {{ userName }}! Here's what's happening today.</p>
+      </div>
+      <div class="page-actions">
+       <button type="button" class="btn primary" (click)="openPunchModal()">Punch In</button>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card" *ngFor="let stat of stats" [ngClass]="stat.color">
+        <div class="stat-icon">
+          <i class="material-icons">{{ stat.icon }}</i>
+        </div>
+        <div class="stat-content">
+          <span>{{ stat.title }}</span>
+          <h2>{{ stat.value }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="grid-main">
+      <div class="left-col">
+        <div class="card greeting">
+          <div>
+            <h3>{{ greetingText }}, {{ userName }}.</h3>
+            <p class="time">It's 7:39 PM <span>(Asia/Calcutta)</span></p>
+            <p class="status-text">You are regular today!</p>
+            <div class="punch-row">
+              <div class="punch-box">
+                <i class="material-icons green-color">login</i>
+                <div>
+                  <b>09:30 AM</b>
+                  <span>Punch in time</span>
+                </div>
+              </div>
+              <div class="punch-box">
+                <i class="material-icons orange-color">logout</i>
+                <div>
+                  <b>18:30 pM</b>
+                  <span>Punch out time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="badge">Regular</span>
+        </div>
+        <div class="leave-grid">
+          <div class="card small">
+            <h2>25</h2>
+            <p>Total leave allowance</p>
+          </div>
+          <div class="card small">
+            <h2>0</h2>
+            <p>Total leave taken</p>
+          </div>
+          <div class="card small">
+            <h2>25</h2>
+            <p>Total leave available</p>
+          </div>
+          <div class="card small">
+            <h2>0</h2>
+            <p>Leave request pending</p>
+          </div>
+        </div>
+      </div>
+      <div class="card timelog">
+        <h3 class="card-header">Time Log</h3>
+        <div class="section section-time">
+          <h4>Today</h4>
+          <div class="time-row">
+            <div><b>00:00</b><span>Scheduled</span></div>
+            <div><b>09:00</b><span>Worked</span></div>
+            <div><b>00:00</b><span>Break</span></div>
+            <div><b>09:00</b><span>Balance</span></div>
+          </div>
+        </div>
+        <div class="section section-time">
+          <h4>This month</h4>
+          <div class="progress-box">
+            <p>Worked time - 16 h</p>
+            <div class="bar"><span style="width:20%"></span></div>
+            <p>Shortage time - 144 h</p>
+            <div class="bar"><span style="width:85%"></span></div>
+            <p>Over time - 8 h</p>
+            <div class="bar"><span style="width:10%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card announcements">
+      <h3 class="section-announce">Announcements</h3>
+      <div class="announcement-table">
+        <div class="table-header">
+          <span>Title</span>
+          <span>Start date</span>
+          <span>End date</span>
+          <span>Description</span>
+        </div>
+        <div class="empty-state">
+          <img src="../../../../assets/img/no_data.svg" alt="No data">
+          <p class="empty-title">Nothing to show here</p>
+          <p class="empty-sub">
+            Please add a new entity or manage the data table to see the content here<br>
+            Thank you
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="toast" [ngClass]="{'show': showToast}">
+      {{ toastMessage }}
+    </div>
+  </section>
+  <app-footer></app-footer>
+</main>
+<!-- Punch In Modal -->
+<div class="modal-backdrop" *ngIf="showPunchModal" (click)="closePunchModal()">
+  <div class="punch-modal" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="punch-header">
+      <h3>Punch In</h3>
+      <span class="close" (click)="closePunchModal()">×</span>
+    </div>
+
+    <!-- Body -->
+    <div class="punch-body">
+
+      <!-- Time Block -->
+      <div class="time-block">
+        <div class="icon-circle">
+          <i class="material-icons">login</i>
+        </div>
+        <div>
+          <p class="label">Punch In date & time:</p>
+          <h4>Today ({{ punchTime | date:'shortTime' }})</h4>
+          <span>{{ punchTime | date:'dd-MM-yyyy' }}</span>
+        </div>
+      </div>
+
+      <!-- Work From Home -->
+      <div class="row-between">
+        <span>Work From Home</span>
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="isWFH">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- IP Address -->
+      <div class="ip-box">
+        <b>IP:</b> {{ punchIP }}
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="punch-footer">
+      <button class="btn cancel" (click)="closePunchModal()">Cancel</button>
+      <button class="btn punch" (click)="doPunchIn()">Punch In</button>
+    </div>
+
+  </div>
+</div>

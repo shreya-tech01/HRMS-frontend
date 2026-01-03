@@ -1,0 +1,263 @@
+<aside class="sidenav">
+  <div class="sidebar-logo">
+    <img src="assets/theme/img/profiles/quantum-logo.png" class="logo-img">
+  </div>
+  <ul class="nav-list">
+    <li class="nav-item" (click)="toggleMenu('dash')"
+      [class.active]="isRouteActive('/admin/dashboard','/hr/dashboard','/manager/dashboard','/employee/dashboard')">
+      <i class="material-icons" [class.active-icon]="
+     isRouteActive(
+       '/admin/dashboard',
+       '/hr/dashboard',
+       '/manager/dashboard',
+       '/employee/dashboard'
+     )
+   ">dashboard</i>
+      <span>Dashboard</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow"
+        [class.rotate]="openMenu === 'dash' || isRouteActive('/admin/dashboard','/hr/dashboard','/manager/dashboard','/employee/dashboard')">
+        expand_more
+      </i>
+    </li>
+    <ul class="submenu"
+      [class.open]="openMenu === 'dash' || isRouteActive('/admin/dashboard','/hr/dashboard','/manager/dashboard','/employee/dashboard')">
+      <li *ngIf="role === 'ADMIN'">
+        <a routerLink="/admin/dashboard" routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: true }"><span class="submenu-icon" [class.active-icon]="isRouteActive(
+        '/admin/dashboard',
+        '/hr/dashboard',
+        '/manager/dashboard',
+        '/employee/dashboard'
+      )">-</span>Admin Dashboard</a>
+      </li>
+      <li *ngIf="role === 'HR'">
+        <a routerLink="/hr/dashboard"><span class="submenu-icon">-</span> HR
+          Dashboard</a>
+      </li>
+      <li *ngIf="role === 'MANAGER'">
+        <a routerLink="/manager/dashboard"><span class="submenu-icon">-</span>
+          Manager Dashboard</a>
+      </li>
+      <li *ngIf="role === 'EMPLOYEE'">
+        <a routerLink="/employee/dashboard"><span class="submenu-icon">-</span>
+          Employee Dashboard</a>
+      </li>
+    </ul>
+    <li class="nav-item" *ngIf="role === 'ADMIN' || role === 'HR' || role === 'MANAGER'" (click)="toggleMenu('emp')">
+      <i class="material-icons">people</i>
+      <span>Employees</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'emp'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'emp'"
+      *ngIf="role === 'ADMIN' || role === 'HR' || role === 'MANAGER'">
+      <li>
+        <a routerLink="/employee/list"><span class="submenu-icon">-</span>
+          Employee List</a>
+      </li>
+      <li *ngIf="role === 'ADMIN' || role === 'HR'">
+        <a routerLink="/employee/add"><span class="submenu-icon">-</span> Add
+          Employee</a>
+      </li>
+      <li *ngIf="role === 'ADMIN' || role === 'HR'">
+        <a routerLink="/employee/departments"><span class="submenu-icon">-</span> Departments</a>
+      </li>
+      <li *ngIf="role === 'ADMIN' || role === 'HR'">
+        <a routerLink="/employee/designations"><span class="submenu-icon">-</span> Designations</a>
+      </li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('att')">
+      <i class="material-icons">schedule</i>
+      <span>Attendance</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'att'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'att'">
+      <li routerLink="/attendance/daily"><span class="submenu-icon">-</span>
+        Daily Attendance</li>
+      <li routerLink="/attendance/summary"><span class="submenu-icon">-</span>
+        Attendance Summary</li>
+      <li routerLink="/attendance/report"><span class="submenu-icon">-</span>
+        Attendance Reports</li>
+      <li routerLink="/attendance/shift"><span class="submenu-icon">-</span>
+        Shift Management</li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('leave')">
+      <i class="material-icons">assignment</i>
+      <span>Leave</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'leave'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'leave'">
+      <li routerLink="/leave/requests"><span class="submenu-icon">-</span> Leave
+        Requests</li>
+      <li routerLink="/leave/apply"><span class="submenu-icon">-</span> Apply
+        Leave</li>
+      <li routerLink="/leave/balance"><span class="submenu-icon">-</span> Leave
+        Balance</li>
+      <li routerLink="/leave/holidays"><span class="submenu-icon">-</span>
+        Holiday List</li>
+    </ul>
+    <li class="nav-item" *ngIf="role === 'ADMIN' || role === 'FINANCE'" (click)="toggleMenu('pay')">
+      <i class="material-icons">payments</i>
+      <span>Payroll</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'pay'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'pay'" *ngIf="role === 'ADMIN' || role === 'FINANCE'">
+      <li routerLink="/payroll/structure"><span class="submenu-icon">-</span>
+        Salary Structure</li>
+      <li routerLink="/payroll/generate"><span class="submenu-icon">-</span>
+        Generate Payslip</li>
+      <li routerLink="/payroll/list"><span class="submenu-icon">-</span> Payslip
+        List</li>
+      <li routerLink="/payroll/reports"><span class="submenu-icon">-</span>
+        Salary Reports</li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('proj')">
+      <i class="material-icons">work</i>
+      <span>Projects</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'proj'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'proj'">
+      <li routerLink="/projects/list"><span class="submenu-icon">-</span>
+        Project List</li>
+      <li routerLink="/projects/add"><span class="submenu-icon">-</span> Add
+        Project</li>
+      <li routerLink="/projects/tasks"><span class="submenu-icon">-</span>
+        Tasks</li>
+      <li routerLink="/projects/timesheet"><span class="submenu-icon">-</span>
+        Timesheet</li>
+    </ul>
+    <li class="nav-item" *ngIf="role === 'ADMIN' || role === 'HR'" (click)="toggleMenu('rec')">
+      <i class="material-icons">how_to_reg</i>
+      <span>Recruitment</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'rec'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'rec'" *ngIf="role === 'ADMIN' || role === 'HR'">
+      <li routerLink="/recruit/job-openings"><span class="submenu-icon">-</span>
+        Job Openings</li>
+      <li routerLink="/recruit/candidates"><span class="submenu-icon">-</span>
+        Candidate List</li>
+      <li routerLink="/recruit/interviews"><span class="submenu-icon">-</span>
+        Interview Schedule</li>
+      <li routerLink="/recruit/offers"><span class="submenu-icon">-</span> Offer
+        Letters</li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('perf')">
+      <i class="material-icons">insights</i>
+      <span>Performance</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'perf'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'perf'">
+      <li routerLink="/performance/reviews"><span class="submenu-icon">-</span>
+        Performance Reviews</li>
+      <li routerLink="/performance/goals"><span class="submenu-icon">-</span>
+        Goals</li>
+      <li routerLink="/performance/kpi"><span class="submenu-icon">-</span> KPI
+        / OKR</li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('ticket')">
+      <i class="material-icons">support_agent</i>
+      <span>Tickets</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'ticket'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'ticket'">
+      <li routerLink="/tickets/list"><span class="submenu-icon">-</span> Ticket
+        List</li>
+      <li routerLink="/tickets/raise"><span class="submenu-icon">-</span> Raise
+        Ticket</li>
+      <li routerLink="/tickets/my-tickets"><span class="submenu-icon">-</span>
+        My Tickets</li>
+      <li routerLink="/tickets/department"><span class="submenu-icon">-</span>
+        Department Tickets</li>
+    </ul>
+    <li class="nav-item" (click)="toggleMenu('train')">
+      <i class="material-icons">school</i>
+      <span>Training</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'train'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'train'">
+      <li routerLink="/training/list"><span class="submenu-icon">-</span>
+        Training List</li>
+      <li routerLink="/training/add"><span class="submenu-icon">-</span> Add
+        Training</li>
+      <li routerLink="/training/trainers"><span class="submenu-icon">-</span>
+        Trainers</li>
+      <li routerLink="/training/calendar"><span class="submenu-icon">-</span>
+        Training Calendar</li>
+      <li routerLink="/training/certificates"><span class="submenu-icon">-</span> Certificates</li>
+    </ul>
+    <!-- <li
+      class="nav-item"
+      *ngIf="role === 'ADMIN'"
+      (click)="toggleMenu('user')"
+      [class.active]="isRouteActive('/admin/user-management')">
+      <i
+        class="material-icons"
+        [class.active-icon]="isRouteActive('/admin/user-management')">
+        manage_accounts
+      </i>
+      <span>User Management</span>
+      <span class="menu-spacer"></span>
+      <i
+        class="material-icons arrow"
+        [class.rotate]="openMenu === 'user' || isRouteActive('/admin/user-management')">
+        expand_more
+      </i>
+    </li>
+    <ul class="submenu" *ngIf="role === 'ADMIN'"
+      [class.open]="openMenu === 'user' || isRouteActive('/admin/user-management')">
+      <li>
+        <a
+          routerLink="/admin/user-management"
+          [queryParams]="{ tab: 'user-list' }"
+          routerLinkActive="active-link">
+          <span class="submenu-icon"
+            [class.active-icon]="isRouteActive(
+        '/admin/user-management')">-</span> User List
+        </a>
+      </li>
+    </ul> -->
+    <li class="nav-item" *ngIf="role === 'ADMIN' || role === 'HR'" (click)="toggleMenu('user')">
+      <i class="material-icons">manage_accounts</i>
+      <span>User Management</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'user'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'user'" *ngIf="role === 'ADMIN' || role === 'HR'">
+      <li>
+        <a routerLink="/admin/user-management" [queryParams]="{tab: 'user-list'}">
+          <span class="submenu-icon">-</span> User List
+        </a>
+      </li>
+      <!-- <li>
+        <a routerLink="/admin/user-management" [queryParams]="{tab: 'assign-role'}">
+          <span class="submenu-icon">-</span> Assign Role
+        </a>
+      </li> -->
+    </ul>
+    <li class="nav-item" *ngIf="role === 'ADMIN'" (click)="toggleMenu('set')">
+      <i class="material-icons">settings</i>
+      <span>Settings</span>
+      <span class="menu-spacer"></span>
+      <i class="material-icons arrow" [class.rotate]="openMenu === 'set'">expand_more</i>
+    </li>
+    <ul class="submenu" [class.open]="openMenu === 'set'" *ngIf="role === 'ADMIN'">
+      <li routerLink="/settings/general"><span class="submenu-icon">-</span>
+        General Settings</li>
+      <li routerLink="/settings/roles"><span class="submenu-icon">-</span> Roles
+        & Permissions</li>
+      <li routerLink="/settings/email"><span class="submenu-icon">-</span> Email
+        Settings</li>
+      <li routerLink="/settings/theme"><span class="submenu-icon">-</span> Theme
+        Settings</li>
+    </ul>
+  </ul>
+</aside>

@@ -1,0 +1,236 @@
+<div class="layout">
+  <aside class="sidenav">
+    <div class="sidebar-logo">
+      <img src="assets/theme/img/profiles/quantum-logo.png" class="logo-img">
+    </div>
+    <ul class="nav-list">
+      <li class="nav-item" (click)="toggleMenu('dash')">
+        <i class="material-icons">dashboard</i>
+        <span>Dashboard</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'dash'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'dash'">
+        <li routerLink="/dashboard/hr"><span class="submenu-icon">-</span> HR Dashboard</li>
+        <li routerLink="/dashboard/manager"><span class="submenu-icon">-</span> Manager Dashboard</li>
+        <li routerLink="/dashboard/employee"><span class="submenu-icon">-</span> Employee Dashboard</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('emp')">
+        <i class="material-icons">people</i>
+        <span>Employees</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'emp'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'emp'">
+  <li>
+    <a routerLink="/employee/list"><span class="submenu-icon">-</span> Employee List</a>
+  </li>
+  <li>
+    <a routerLink="/employee/add"><span class="submenu-icon">-</span> Add Employee</a>
+  </li>
+  <li>
+    <a routerLink="/employee/departments"><span class="submenu-icon">-</span> Departments</a>
+  </li>
+  <li>
+    <a routerLink="/employee/designations"><span class="submenu-icon">-</span> Designations</a>
+  </li>
+</ul>
+      <li class="nav-item" (click)="toggleMenu('att')">
+        <i class="material-icons">schedule</i>
+        <span>Attendance</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'att'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'att'">
+        <li routerLink="/attendance/daily"><span class="submenu-icon">-</span> Daily Attendance</li>
+        <li routerLink="/attendance/summary"><span class="submenu-icon">-</span> Attendance Summary</li>
+        <li routerLink="/attendance/report"><span class="submenu-icon">-</span> Attendance Reports</li>
+        <li routerLink="/attendance/shift"><span class="submenu-icon">-</span> Shift Management</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('leave')">
+        <i class="material-icons">assignment</i>
+        <span>Leave</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'leave'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'leave'">
+        <li routerLink="/leave/requests"><span class="submenu-icon">-</span> Leave Requests</li>
+        <li routerLink="/leave/apply"><span class="submenu-icon">-</span> Apply Leave</li>
+        <li routerLink="/leave/balance"><span class="submenu-icon">-</span> Leave Balance</li>
+        <li routerLink="/leave/holidays"><span class="submenu-icon">-</span> Holiday List</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('pay')">
+        <i class="material-icons">payments</i>
+        <span>Payroll</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'pay'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'pay'">
+        <li routerLink="/payroll/structure"><span class="submenu-icon">-</span> Salary Structure</li>
+        <li routerLink="/payroll/generate"><span class="submenu-icon">-</span> Generate Payslip</li>
+        <li routerLink="/payroll/list"><span class="submenu-icon">-</span> Payslip List</li>
+        <li routerLink="/payroll/reports"><span class="submenu-icon">-</span> Salary Reports</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('proj')">
+        <i class="material-icons">work</i>
+        <span>Projects</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'proj'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'proj'">
+        <li routerLink="/projects/list"><span class="submenu-icon">-</span> Project List</li>
+        <li routerLink="/projects/add"><span class="submenu-icon">-</span> Add Project</li>
+        <li routerLink="/projects/tasks"><span class="submenu-icon">-</span> Tasks</li>
+        <li routerLink="/projects/timesheet"><span class="submenu-icon">-</span> Timesheet</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('rec')">
+        <i class="material-icons">how_to_reg</i>
+        <span>Recruitment</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'rec'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'rec'">
+        <li routerLink="/recruit/job-openings"><span class="submenu-icon">-</span> Job Openings</li>
+        <li routerLink="/recruit/candidates"><span class="submenu-icon">-</span> Candidate List</li>
+        <li routerLink="/recruit/interviews"><span class="submenu-icon">-</span> Interview Schedule</li>
+        <li routerLink="/recruit/offers"><span class="submenu-icon">-</span> Offer Letters</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('perf')">
+        <i class="material-icons">insights</i>
+        <span>Performance</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'perf'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'perf'">
+        <li routerLink="/performance/reviews"><span class="submenu-icon">-</span> Performance Reviews</li>
+        <li routerLink="/performance/goals"><span class="submenu-icon">-</span> Goals</li>
+        <li routerLink="/performance/kpi"><span class="submenu-icon">-</span> KPI / OKR</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('ticket')">
+        <i class="material-icons">support_agent</i>
+        <span>Tickets</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'ticket'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'ticket'">
+        <li routerLink="/tickets/list"><span class="submenu-icon">-</span> Ticket List</li>
+        <li routerLink="/tickets/raise"><span class="submenu-icon">-</span> Raise Ticket</li>
+        <li routerLink="/tickets/my-tickets"><span class="submenu-icon">-</span> My Tickets</li>
+        <li routerLink="/tickets/department"><span class="submenu-icon">-</span> Department Tickets</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('train')">
+        <i class="material-icons">school</i>
+        <span>Training</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'train'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'train'">
+        <li routerLink="/training/list"><span class="submenu-icon">-</span> Training List</li>
+        <li routerLink="/training/add"><span class="submenu-icon">-</span> Add Training</li>
+        <li routerLink="/training/trainers"><span class="submenu-icon">-</span> Trainers</li>
+        <li routerLink="/training/calendar"><span class="submenu-icon">-</span> Training Calendar</li>
+        <li routerLink="/training/certificates"><span class="submenu-icon">-</span> Certificates</li>
+      </ul>
+      <li class="nav-item" (click)="toggleMenu('set')">
+        <i class="material-icons">settings</i>
+        <span>Settings</span>
+        <span class="menu-spacer"></span>
+        <i class="material-icons arrow" [class.rotate]="openMenu === 'set'">expand_more</i>
+      </li>
+      <ul class="submenu" [class.open]="openMenu === 'set'">
+        <li routerLink="/settings/general"><span class="submenu-icon">-</span> General Settings</li>
+        <li routerLink="/settings/roles"><span class="submenu-icon">-</span> Roles & Permissions</li>
+        <li routerLink="/settings/email"><span class="submenu-icon">-</span> Email Settings</li>
+        <li routerLink="/settings/theme"><span class="submenu-icon">-</span> Theme Settings</li>
+      </ul>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <header class="top-toolbar">
+      <span class="dash-title">Hello Admin</span>
+      <span class="spacer"></span>
+      <i class="material-icons icon-btn">search</i>
+      <i class="material-icons icon-btn">notifications</i>
+      <i class="material-icons icon-btn">mail</i>
+      <div class="user-profile">
+        <img src="assets/theme/img/profiles/avatar-18.jpg" class="user-img">
+        <span class="user-name">Admin</span>
+      </div>
+    </header>
+   <div class="form-container">
+      <h2>{{ isEdit ? 'Edit Employee' : 'Add Employee' }}</h2>
+      <form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+        <div class="form-group">
+          <label>EmployeeId </label>
+          <input formControlName="employeeId " type="text" placeholder="Enter EmployeeId ">
+        </div>
+        <div class="form-group">
+          <label>EmployeeCode </label>
+          <input formControlName="employeeCode " type="email" placeholder="Enter EmployeeCode ">
+        </div>
+        <div class="form-group">
+          <label>FirstName </label>
+          <input formControlName="firstName " type="text" placeholder="Enter FirstName ">
+        </div>
+        <div class="form-group">
+          <label>Lastname</label>
+          <input formControlName="lastname" type="text" placeholder="Enter Lastname">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="gender" id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+         </div>
+        <div class="form-group">
+          <label>Pronouns </label>
+          <input formControlName="pronouns" type="text" placeholder="Enter Pronouns ">
+        </div>
+        <div class="form-group">
+          <label>Date Of Birth</label>
+          <input formControlName="dob" type="text" placeholder="Enter DOB">
+        </div>
+        <div class="form-group">
+          <label>MaritalStatus </label>
+          <select name="maritalStatus " id="MaritalStatus ">
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nationality </label>
+          <input formControlName="nationality" type="text" placeholder="Enter Nationality ">
+        </div>
+        <div class="form-group">
+          <label>BloodGroup</label>
+          <input formControlName="bloodGroup" type="text" placeholder="Enter BsloodGroup  ">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input formControlName="email" type="text" placeholder="Enter Email Id">
+        </div>
+        <div class="form-group">
+          <label>WorkEmail</label>
+          <input formControlName="workEmail" type="text" placeholder="Enter workEmail">
+        </div>
+         <div class="form-group">
+          <label>ProfilePhotoUrl </label>
+          <input formControlName="profilePhotoUrl" type="image" placeholder="Enter profilePhotoUrl">
+        </div>
+        <div class="form-group">
+          <label>AadharNumber</label>
+          <input formControlName="aadharNumber" type="text" placeholder="Enter AadharNumber ">
+        </div>
+        <div class="form-group">
+          <label>PanNumber</label>
+          <input formControlName="panNumber" type="text" placeholder="Enter PanNumber">
+        </div>
+        <button type="submit" class="submit-btn">
+          {{ isEdit ? 'Update' : 'Save' }}
+        </button>
+      </form>
+    </div>
+  </main>
+</div>

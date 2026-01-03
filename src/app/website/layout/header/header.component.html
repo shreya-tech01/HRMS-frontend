@@ -1,0 +1,20 @@
+<header id="header" class="header d-flex align-items-center">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <a routerLink="/" class="logo d-flex align-items-center">
+      <img src="../../../../assets/theme/img/profiles/quantum-logo.png">
+    </a>
+
+    <nav class="navmenu">
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about">About us</a></li>
+         <li><a routerLink="/products/core-hrms">Product</a></li>
+        <li><a routerLink="/features" fragment="services">Features</a></li>
+         <li><a routerLink="/contact" fragment="contact">Contact</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+    <a class="btn-getstarted" [routerLink]="['/login']">Login</a>
+  </div>
+</header>

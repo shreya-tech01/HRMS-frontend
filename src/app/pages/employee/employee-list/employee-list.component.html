@@ -1,0 +1,39 @@
+<h2>{{ isEdit ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+  <label>Name</label>
+  <input formControlName="name" type="text">
+
+  <label>Email</label>
+  <input formControlName="email" type="email">
+
+  <label>Phone</label>
+  <input formControlName="phone" type="text">
+
+  <label>Department</label>
+  <input formControlName="department" type="text">
+
+  <button type="submit">{{ isEdit ? 'Update' : 'Save' }}</button>
+</form>
+
+<h3>Employee List</h3>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Department</th>
+    <th>Action</th>
+  </tr>
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.phone }}</td>
+    <td>{{ emp.department }}</td>
+    <td>
+      <button (click)="editEmployee(emp)">Edit</button>
+    </td>
+  </tr>
+</table>
+
+<button (click)="addEmployee()">Add New Employee</button>

@@ -1,0 +1,114 @@
+.about-hero-dark {
+  background: linear-gradient(135deg, #1d386b, #cfdaf0);
+  padding: 120px 20px 90px;
+  color: #ffffff;
+}
+.hero-grid {
+     display: flex;
+    justify-content: center;
+}
+.hero-content{
+  text-align: center;
+}
+.hero-content h1 {
+  font-size: 46px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: white;
+}
+.features-section {
+  padding: 80px 0;
+  background: #f8f9fb;
+}
+.form-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.form-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+}
+.form-benefits {
+  list-style: none;
+  padding: 0;
+}
+.form-benefits li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #333;
+}
+.hrms-contact-form {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid #0d6efd;
+}
+.hrms-contact-form .form-control {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+.hrms-contact-form .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: none;
+}
+.hrms-contact-form .btn-primary {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.features-section {
+  background-color: #cfd7eb;
+  padding: 90px 20px;
+}
+.form-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1a1a1a;
+}
+.form-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+.form-benefits li {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #333;
+}
+.form-benefits {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+.form-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: #f0fdf4;
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+}
+.form-benefits li i {
+  color: #22c55e; 
+  font-size: 18px;
+}
+.form-benefits li:hover {
+  background: #dcfce7;
+  transform: translateX(4px);
+  transition: all 0.3s ease;
+}
+
+

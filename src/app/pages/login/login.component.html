@@ -1,0 +1,43 @@
+<div class="main-wrapper">
+  <div class="left-section">
+    <div class="left-content">
+      <img src="assets/theme/img/profiles/quantum-logo.png" class="company-logo">
+      <h2 class="left-title">Welcome to HRMS</h2>
+      <p class="left-subtitle">
+        Manage your employees, attendance, payroll, and HR tasks efficiently.
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <div class="logo-box">
+        <span class="login-title">Login to your Account</span>
+      </div>
+      <div class="input-control">
+        <label for="emailInput">Email :</label>
+        <div class="input-box">
+          <input id="emailInput" type="email" placeholder="Enter email" formControlName="email" name="email" required>
+           <i class="material-icons suffix-icon">email</i>
+        </div>
+      </div>
+      <div class="input-control">
+        <label for="passwordInput">Password :</label>
+        <div class="input-box">
+          <input id="passwordInput" [type]="hide ? 'password' : 'text'" formControlName="password">
+          <i class="material-icons suffix-icon" (click)="hide = !hide">
+            {{ hide ? 'visibility' : 'visibility_off' }}
+          </i>
+        </div>
+      </div>
+      <div class="register-text">
+      <a class="forgot" routerLink="/generate-otp">Forgot Password?</a>
+      </div>
+       <button type="submit" class="login-btn"  [disabled]="loginForm.invalid">Login</button>
+      <div class="register-text">
+        <span>Don’t have an account?</span>
+        <a routerLink="/register"> Register</a>
+      </div>
+    </form>
+  <app-loader></app-loader>
+  </div>
+</div>
